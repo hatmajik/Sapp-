@@ -61,6 +61,10 @@ The microphone only works on an `https://` address, so the app needs to be hoste
 
 Drag the unzipped folder's contents into a new GitHub repository (or push it with git) and turn on Pages as in step 4. Any static host with https also works, such as Netlify or Cloudflare Pages. There's no build step: the files are the app.
 
+### Updating to a new version
+
+Upload the changed files the same way: **Add file**, then **Upload files**. A file with the same name replaces the old one. Commit, wait a minute or two, then open the app. It shows "A new version is ready". Tap **Reload**. If that message doesn't appear, close the app completely (swipe it away) and open it again.
+
 ### Trying it on a computer
 
 Run `npm run serve` and open `http://localhost:8123` in Chrome, Edge, Firefox or Safari. `localhost` counts as secure, so the microphone works there. You need Node 18 or later. Your phone can't use the computer's localhost, so host it for the phone as above.
@@ -69,7 +73,7 @@ Run `npm run serve` and open `http://localhost:8123` in Chrome, Edge, Firefox or
 
 The app is tested automatically in desktop Chrome with a simulated voice and microphone. These things can only be checked on a real iPhone:
 
-1. **Microphone:** open **Tools**, then **Pitch monitor**, then **Start listening**, and sing. The note name should follow you. If you denied access, the app explains how to turn the microphone back on.
+1. **Microphone:** open **Tools**, then **Pitch monitor**, then **Start listening**, and sing. The note name should follow you. If you denied access, the app explains how to turn the microphone back on. If the microphone can't start for another reason, the panel shows a **Details** line with iPhone's own error. Include it when you report the problem.
 2. **Silent switch:** start a drill with the ringer on silent. You should still hear the guide piano.
 3. **Headphones:** wired headphones give the best results. If you sing to the speaker, turn off **Settings**, then **I use headphones**, so the app filters the guide notes out of the microphone.
 4. **Bluetooth:** if drills mark you late when you're on the beat, increase **Settings**, then **Timing offset**.

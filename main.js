@@ -6,7 +6,7 @@ import { engine } from './audio.js';
 import { createRouter } from './router.js';
 import { h, icon, toast } from './ui.js';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.0.1';
 
 const store = createStore();
 const ROOT_TABS = ['today', 'train', 'tools', 'progress'];

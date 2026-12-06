@@ -3,7 +3,7 @@
 // APP_VERSION in main.js (the tests check they match); the app then offers
 // "Reload" to switch to the new version.
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const CACHE = `ovt-${VERSION}`;
 const ASSETS = [
   './',

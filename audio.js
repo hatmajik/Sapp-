@@ -5,10 +5,11 @@
 import { midiToFreq } from './music.js';
 
 export class MicError extends Error {
-  constructor(code, message) {
+  constructor(code, message, detail = '') {
     super(message);
     this.name = 'MicError';
     this.code = code; // 'denied' | 'unavailable' | 'insecure' | 'unsupported'
+    this.detail = detail; // the browser's own error, e.g. "NotReadableError: …"
   }
 }
 
@@ -113,20 +114,26 @@ class AudioEngine extends EventTarget {
       throw new MicError('unsupported', 'This browser does not allow microphone access.');
     }
     await this.start();
+    // iPhone Safari keeps whatever audio session type the page set, and a
+    // "playback" session has no input, so switch before asking for the mic.
+    this._setSession('play-and-record');
     let stream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: !headphones, noiseSuppression: !headphones, autoGainControl: false, channelCount: 1 },
       });
     } catch (e) {
+      // Back to a playback session so guide notes still sound with the silent
+      // switch on (unless a second, overlapping start got the microphone).
+      if (!this._mic) this._setSession('playback');
       const denied = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError' || e.name === 'PermissionDeniedError');
-      throw new MicError(denied ? 'denied' : 'unavailable', e && e.message ? e.message : 'No microphone found.');
+      const detail = e ? [e.name, e.message].filter(Boolean).join(': ') : '';
+      throw new MicError(denied ? 'denied' : 'unavailable', e && e.message ? e.message : 'No microphone found.', detail);
     }
     if (this._mic) {
       stream.getTracks().forEach((t) => t.stop());
       return;
     }
-    this._setSession('play-and-record');
     const ctx = this._ctx;
     const source = ctx.createMediaStreamSource(stream);
     const sink = ctx.createGain();

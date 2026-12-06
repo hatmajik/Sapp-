@@ -1,6 +1,6 @@
 {
   "name": "open-vocal-trainer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Open-source, offline vocal training web app for iPhone: range test, pitch test, pitch monitor, drills, sustain training, recorder and analyser.",
   "private": true,
   "type": "module",
