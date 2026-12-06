@@ -1,0 +1,13 @@
+{
+  "name": "open-vocal-trainer",
+  "version": "1.0.0",
+  "description": "Open-source, offline vocal training web app for iPhone: range test, pitch test, pitch monitor, drills, sustain training, recorder and analyser.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "e2e": "node tests/e2e/run-all.mjs",
+    "serve": "node tests/e2e/serve.mjs"
+  }
+}

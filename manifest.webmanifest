@@ -1,0 +1,16 @@
+{
+  "name": "Open Vocal Trainer",
+  "short_name": "Vocal Trainer",
+  "description": "Free, open-source vocal training that runs on your phone: range test, pitch test, live pitch monitor, drills, sustain training and a recorder.",
+  "start_url": "./#/today",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#152238",
+  "theme_color": "#152238",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
